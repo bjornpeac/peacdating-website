@@ -1,342 +1,624 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>peac - Coming Soon</title>
-    <meta name="description" content="peac - The authentic dating app through sport and activities. Coming soon to iOS and Android.">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="icon" type="image/svg+xml" href="peac-icon-primary.svg">
-    
-    <!-- Preload critical fonts -->
-    <link rel="preload" href="fonts/Inter_Tight/InterTight-VariableFont_wght.ttf?v=2" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" href="fonts/Inter_Tight/InterTight-Medium.ttf?v=2" as="font" type="font/ttf" crossorigin>
-    
-    <style>
-        @font-face {
-            font-family: 'InterTight';
-            src: url('fonts/Inter_Tight/InterTight-VariableFont_wght.ttf?v=2') format('truetype-variations'),
-                 url('fonts/Inter_Tight/InterTight-Medium.ttf?v=2') format('truetype');
-            font-weight: 100 900;
-            font-style: normal;
-            font-display: block;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Peac · Ontmoet singles in het echt</title>
+  <meta name="description" content="Padel, wijnproeven of een weekendje weg: kies een activiteit, ontmoet singles in het echt en zie daarna wie jou ook terug wil zien.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://peacdating.com/">
+  <link rel="icon" type="image/svg+xml" href="img/peac-symbol.svg">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-        @font-face {
-            font-family: 'Khalila';
-            src: url('fonts/Khalila-Yz52v.otf') format('opentype');
-            font-weight: 800;
-            font-style: normal;
-            font-display: swap;
-        }
+  <!-- Share preview for WhatsApp, Instagram and others -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peac">
+  <meta property="og:url" content="https://peacdating.com/">
+  <meta property="og:title" content="Peac · Ontmoet singles in het echt">
+  <meta property="og:description" content="Kies een activiteit, ontmoet singles in het echt en zie daarna wie jou ook terug wil zien.">
+  <meta property="og:image" content="https://peacdating.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="nl_NL">
+  <meta name="twitter:card" content="summary_large_image">
 
-        @font-face {
-            font-family: 'submariner';
-            src: url('fonts/submariner-r24-bold.ttf') format('truetype');
-            font-weight: bold;
-            font-style: normal;
-        }
+  <!-- Inter, the font of the app. Hosted here, so visitors are not sent to Google. -->
+  <link rel="preload" href="fonts/Inter/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('fonts/Inter/Inter-latin.woff2') format('woff2');
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #19afab 0%, #16a085 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            overflow: hidden;
-        }
+    /* Colours, shadows and radii from the app (constants/theme.ts). */
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6eef2;
+      --bg-hover: #fdf7f9;
+      --accent: #9b3fc0;
+      --accent-strong: #8233a6;
+      --blush: #f7c9da;
+      --text: #3b1631;
+      --text-2: #7d6a75;
+      --border: #ebdde3;
+      --border-strong: #dcc9d2;
+      --chip-border: #efe7eb;
+      --selected: #ece7ea;
+      --shadow-soft: 0 1px 2px rgba(59, 22, 49, .05), 0 6px 20px rgba(59, 22, 49, .09);
+      --shadow-raised: 0 1px 1px rgba(59, 22, 49, .05), 0 6px 10px rgba(59, 22, 49, .09);
+      --shadow-chip: 0 2px 3px rgba(59, 22, 49, .08);
+      --radius-btn: 12px;
+      --radius-card: 16px;
+      --pad: 24px;
+    }
 
-        .container {
-            text-align: center;
-            padding: 2rem;
-            max-width: 600px;
-            position: relative;
-            z-index: 10;
-        }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-        .logo-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--pad); }
+    .skip {
+      position: absolute; left: 12px; top: -60px; z-index: 10;
+      background: var(--text); color: #fff; padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
 
-        .logo-image {
-            width: 80px;
-            height: 80px;
-            margin-bottom: 1rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-            animation: logoFloat 3s ease-in-out infinite;
-            object-fit: cover;
-            aspect-ratio: 1/1;
-        }
+    /* ---------- Buttons (same shape as the app's Button) ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 52px; padding: 0 22px;
+      border-radius: var(--radius-btn);
+      font: 600 16px/1 'Inter', sans-serif;
+      text-decoration: none;
+      transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: var(--shadow-raised); }
+    .btn-primary:hover { background: linear-gradient(180deg, #9b3fc0, #7a2e9e); }
+    .btn-primary:active { background: linear-gradient(180deg, #8233a6, #6a288a); }
+    .btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-raised); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    .btn-small { min-height: 40px; padding: 0 16px; font-size: 15px; }
 
-        @keyframes logoFloat {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 600; font-size: 16px; text-decoration: none; color: var(--text);
+      padding: 14px 4px;
+    }
+    .text-link svg { width: 18px; height: 18px; transition: transform .2s ease; }
+    .text-link:hover { color: var(--accent-strong); }
+    .text-link:hover svg { transform: translateX(3px); }
 
-        .logo {
-            font-size: 56px;
-            font-weight: bold;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.5rem;
-            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.15), 0 2px 16px rgba(0, 0, 0, 0.1);
-            /* Primary font with better fallbacks */
-            font-family: 'submariner', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            font-feature-settings: 'kern' 1;
-            text-rendering: optimizeLegibility;
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-            /* Force repaint to avoid Netlify caching issues */
-            transform: translateZ(0);
-        }
+    /* ---------- Header ---------- */
+    .top-in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand .symbol { width: 34px; height: auto; }
+    .brand .wordmark { width: 62px; height: auto; }
+    .top-nav { display: flex; align-items: center; gap: 8px; }
+    .top-nav .link {
+      font-weight: 500; font-size: 15px; text-decoration: none; color: var(--text-2);
+      padding: 10px 12px; border-radius: 10px;
+    }
+    .top-nav .link:hover { color: var(--text); background: var(--bg-subtle); }
 
-        /* Show logo after fonts load */
-        body.fonts-loaded .logo {
-            opacity: 1;
-        }
+    /* ---------- Hero ---------- */
+    .hero { padding: 40px 0 72px; text-align: center; overflow: hidden; }
+    .hero h1 {
+      font-weight: 600; font-size: clamp(44px, 11vw, 80px); line-height: 1.03;
+      letter-spacing: -.035em; text-wrap: balance;
+    }
+    .hero .lead {
+      margin: 20px auto 0; max-width: 32ch;
+      font-size: clamp(17px, 2.2vw, 20px); color: var(--text-2); text-wrap: pretty;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; margin-top: 32px; }
 
-        /* Fallback to show after 1 second regardless */
-        body:not(.fonts-loaded) .logo {
-            animation-delay: 1s;
-            animation-fill-mode: forwards;
-            animation-name: fadeIn;
-            animation-duration: 0.3s;
-        }
+    /* ---------- The phone with the Ontdek screen ---------- */
+    .phone-stage { position: relative; margin: 44px auto 0; width: max-content; }
+    .phone-stage::before {
+      content: ''; position: absolute; left: 50%; top: 46%; width: 760px; height: 560px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(247, 201, 218, .75), rgba(247, 201, 218, .25) 55%, rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+    .phone {
+      --screen-w: 280px; --screen-h: 600px; --s: .7179;
+      position: relative; padding: 10px; border-radius: 48px;
+      background: #1c0f19;
+      box-shadow: inset 0 0 0 2px #3a2a35, 0 40px 80px -20px rgba(59, 22, 49, .35), 0 12px 30px rgba(59, 22, 49, .12);
+    }
+    .screen {
+      position: relative; width: var(--screen-w); height: var(--screen-h);
+      border-radius: 38px; overflow: hidden; background: #fff;
+    }
+    /* The screen is built at the app's own size (390 wide) and scaled down. */
+    .ui {
+      position: absolute; left: 0; top: 0; width: 390px; height: calc(var(--screen-h) / var(--s));
+      transform: scale(var(--s)); transform-origin: 0 0;
+      font-size: 14px; line-height: 20px; text-align: left; color: var(--text);
+    }
+    .ui svg.i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .status { position: absolute; inset: 0 0 auto; height: 54px; z-index: 3; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0 44px; font-weight: 600; font-size: 16px; }
+    .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; }
+    .status-icons { display: flex; align-items: center; gap: 6px; }
+    .status-icons svg { display: block; }
+    .scroll { position: absolute; inset: 54px 0 0; overflow: hidden; }
+    .move { padding-bottom: 120px; will-change: transform; }
+    .app-head { display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .where { display: flex; align-items: center; gap: 4px; min-height: 44px; color: var(--text-2); font-weight: 500; font-size: 12px; letter-spacing: .24px; }
+    .where svg.i { width: 16px; height: 16px; }
+    .where svg.i.small { width: 14px; height: 14px; }
+    .head-actions { display: flex; }
+    .head-btn { position: relative; width: 44px; height: 44px; display: grid; place-items: center; }
+    .bell-dot { position: absolute; top: 10px; right: 11px; width: 10px; height: 10px; border-radius: 5px; background: var(--accent); border: 2px solid #fff; }
+    .chips { display: flex; gap: 8px; margin-top: 16px; padding: 4px 24px; white-space: nowrap; overflow: hidden; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; border: 1px solid var(--chip-border); box-shadow: var(--shadow-chip); font-weight: 500; font-size: 14px; }
+    .chip svg.i { width: 16px; height: 16px; }
+    .feed { display: flex; flex-direction: column; gap: 12px; padding: 20px 24px 0; }
+    .sec { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -.036px; padding-top: 12px; }
+    .sec:first-child { padding-top: 0; }
+    .sec small { font-weight: 500; font-size: 12px; letter-spacing: .24px; color: var(--accent); }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-            }
-        }
+    /* App cards (components/events/EventCards.tsx) */
+    .card { background: #fff; border-radius: var(--radius-card); box-shadow: var(--shadow-soft); overflow: hidden; text-align: left; color: var(--text); }
+    .cover { position: relative; height: 170px; overflow: hidden; background: var(--bg-subtle); }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+    .tag { position: absolute; left: 14px; top: 14px; background: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .24px; }
+    .body { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+    .eyebrow { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .24px; color: var(--accent); white-space: pre; }
+    .title { font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -.036px; }
+    .meta { font-size: 12px; line-height: 16px; color: var(--text-2); white-space: pre; }
+    .people { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+    .avatars { display: flex; }
+    .avatars img { width: 24px; height: 24px; border-radius: 12px; border: 2px solid #fff; margin-left: -8px; background: var(--bg-subtle); }
+    .avatars img:first-child { margin-left: 0; }
+    .compact { display: flex; align-items: center; gap: 16px; padding: 12px; }
+    .compact .thumb { width: 88px; height: 88px; border-radius: 12px; overflow: hidden; flex: none; background: var(--bg-subtle); }
+    .compact .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .compact .text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .trips { display: flex; gap: 12px; margin: 0 -24px; padding: 4px 24px 8px; overflow: hidden; }
+    .trip { width: 260px; flex: none; }
+    .trip .cover { height: 190px; }
+    .trip-tag { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 6px; background: var(--text); color: #fff; border-radius: 999px; padding: 5px 12px 5px 10px; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .24px; }
+    .trip-tag svg { width: 13px; height: 13px; }
+    .price { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; font-weight: 500; font-size: 14px; }
+    .price span { font-size: 12px; letter-spacing: .24px; color: var(--accent); }
 
-        .subtitle {
-            font-size: 1.5rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            font-family: 'submariner', sans-serif;
-        }
+    /* Floating tab bar (components/ui/TabBar.tsx) */
+    .tabbar {
+      position: absolute; left: 35px; bottom: 34px; z-index: 3; width: 320px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 6px;
+      border-radius: 999px; border: 2px solid #fff;
+      background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .08); color: #0f0f0f;
+    }
+    .tab { width: 56px; height: 48px; display: grid; place-items: center; }
+    .tab svg.i { width: 24px; height: 24px; }
+    .tab.on { width: 118px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: rgba(229, 229, 232, .75); border: 1px solid rgba(255, 255, 255, .6); font-weight: 600; font-size: 14px; }
 
-        .coming-soon {
-            font-size: 2.5rem;
-            font-weight: 300;
-            margin: 0.5rem 0 2rem 0;
-            opacity: 0.95;
-            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-            letter-spacing: 0.5px;
-        }
+    @media (prefers-reduced-motion: no-preference) {
+      .move.moving { animation: feed 46s cubic-bezier(.45, 0, .55, 1) infinite; }
+      .move.paused { animation-play-state: paused; }
+    }
+    @keyframes feed {
+      0%, 12% { transform: translateY(0); }
+      46%, 58% { transform: translateY(var(--dist, -360px)); }
+      92%, 100% { transform: translateY(0); }
+    }
 
-        /* Legal Footer */
-        .legal-footer {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
+    /* ---------- Kinds of dates ---------- */
+    .kinds { padding: 24px 0 48px; }
+    .kind { display: grid; gap: 28px; padding: 40px 0; }
+    .kind h2, .how h2, .closing h2 {
+      font-weight: 600; font-size: clamp(30px, 6vw, 46px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance;
+    }
+    .kind p { margin-top: 12px; font-size: 18px; color: var(--text-2); max-width: 30ch; text-wrap: pretty; }
+    .art {
+      display: grid; place-items: center; padding: 40px 24px;
+      border-radius: 28px; background: var(--bg-subtle);
+    }
+    .art .card { width: 100%; max-width: 320px; }
 
-        .legal-footer a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
+    /* ---------- How it works ---------- */
+    .how { padding: 48px 0 64px; }
+    .how h2 { text-align: center; }
+    .steps { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+    .steps li { display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 20px; background: #fff; border: 1px solid var(--border); }
+    .steps img { width: 88px; height: 66px; flex: none; }
+    .steps h3 { font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -.01em; }
+    .steps p { margin-top: 4px; font-size: 15px; color: var(--text-2); }
 
-        .legal-footer a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
+    /* ---------- Closing ---------- */
+    .closing { padding: 16px 0 72px; }
+    .closing-panel {
+      text-align: center; padding: 56px 24px; border-radius: 32px;
+      background: linear-gradient(180deg, var(--bg-subtle), var(--bg-hover));
+    }
+    .closing-panel .symbol { width: 72px; height: auto; margin: 0 auto 24px; }
+    .closing p { margin: 16px auto 0; max-width: 36ch; font-size: 18px; color: var(--text-2); text-wrap: pretty; }
 
-        .legal-footer span {
-            margin: 0 1rem;
-            opacity: 0.5;
-        }
+    /* ---------- Footer ---------- */
+    .foot { display: flex; flex-direction: column; gap: 20px; padding-top: 32px; padding-bottom: 40px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text-2); }
+    .foot nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .foot nav a { text-decoration: none; padding: 6px 0; }
+    .foot nav a:hover { color: var(--text); text-decoration: underline; }
+    .foot .brand .symbol { width: 26px; }
+    .foot .brand .wordmark { width: 48px; }
 
-        /* Floating background elements */
-        .bg-element {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .bg-element:nth-child(1) {
-            width: 100px;
-            height: 100px;
-            top: 10%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-
-        .bg-element:nth-child(2) {
-            width: 80px;
-            height: 80px;
-            top: 20%;
-            right: 15%;
-            animation-delay: 2s;
-        }
-
-        .bg-element:nth-child(3) {
-            width: 120px;
-            height: 120px;
-            bottom: 20%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        .bg-element:nth-child(4) {
-            width: 60px;
-            height: 60px;
-            bottom: 30%;
-            right: 10%;
-            animation-delay: 1s;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-20px) rotate(180deg);
-            }
-        }
-
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .logo-image {
-                width: 60px;
-                height: 60px;
-                object-fit: contain;
-            }
-
-            .logo {
-                font-size: 3.5rem;
-            }
-
-            .coming-soon {
-                font-size: 2rem;
-            }
-
-            .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .email-form {
-                flex-direction: column;
-            }
-
-            .notify-button {
-                padding: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .container {
-                padding: 1rem;
-            }
-
-            .logo-image {
-                width: 50px;
-                height: 50px;
-                object-fit: contain;
-            }
-
-            .logo {
-                font-size: 3rem;
-            }
-
-            .coming-soon {
-                font-size: 1.5rem;
-            }
-
-            .notify-section {
-                padding: 1.5rem;
-            }
-        }
-    </style>
+    @media (min-width: 900px) {
+      :root { --pad: 40px; }
+      .hero { padding: 72px 0 80px; }
+      .phone { --screen-w: 360px; --screen-h: 760px; --s: .9231; border-radius: 58px; }
+      .screen { border-radius: 48px; }
+      .phone-stage { margin-top: 64px; }
+      .kind { grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; padding: 56px 0; }
+      .kind:nth-child(even) .kind-text { order: 2; }
+      .kind p { font-size: 20px; }
+      .art { padding: 64px 48px; min-height: 440px; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .steps li { flex-direction: column; align-items: flex-start; padding: 28px; }
+      .steps img { width: 120px; height: 90px; margin-bottom: 8px; }
+      .closing-panel { padding: 88px 48px; }
+      .foot { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (max-width: 380px) {
+      .top-nav .link { padding: 10px 6px; }
+      .phone { --screen-w: 260px; --screen-h: 560px; --s: .6667; border-radius: 44px; }
+      .screen { border-radius: 34px; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Floating background elements -->
-    <div class="bg-element"></div>
-    <div class="bg-element"></div>
-    <div class="bg-element"></div>
-    <div class="bg-element"></div>
+  <a class="skip" href="#main">Naar de inhoud</a>
 
-    <div class="container">
-        <div class="logo-container">
-            <img src="icon.png" alt="peac Logo" class="logo-image">
-            <div class="logo">peac</div>
-        </div>
-        
-        <div class="coming-soon">Coming Soon</div>
-        
-        <!-- Legal Links Footer -->
-        <div class="legal-footer">
-            <a href="privacy-policy.html">Privacy Policy</a>
-            <span>•</span>
-            <a href="terms-of-service.html">Terms of Service</a>
-            <span>•</span>
-            <a href="community-guidelines.html">Community Guidelines</a>
-        </div>
+  <!-- Icons from the app (assets/icons), drawn in the current text colour -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-compass" viewBox="0 0 20 20"><path d="M10 3.5C13.59 3.5 16.5 6.41 16.5 10C16.5 13.59 13.59 16.5 10 16.5C6.41 16.5 3.5 13.59 3.5 10C3.5 6.41 6.41 3.5 10 3.5ZM12.5 7.5L8.8 8.8L7.5 12.5L11.2 11.2L12.5 7.5Z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 20 20"><path d="M4 8.5H16M7 3.5V6.5M13 3.5V6.5M4 5.5H16V16H4V5.5Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 20 20"><path d="M4 5H16V13H9L6 16V13H4V5Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 20 20"><path d="M4.5 16.5C4.5 13.5 7 11.5 10 11.5C13 11.5 15.5 13.5 15.5 16.5M10 4C11.66 4 13 5.34 13 7C13 8.66 11.66 10 10 10C8.34 10 7 8.66 7 7C7 5.34 8.34 4 10 4Z"/></symbol>
+    <symbol id="i-bell" viewBox="-2.2 -1.75 20 20"><path d="M2.83336 5.75C2.83336 4.42392 3.36014 3.15215 4.29782 2.21447C5.2355 1.27678 6.50727 0.75 7.83336 0.75C9.15944 0.75 10.4312 1.27678 11.3689 2.21447C12.3066 3.15215 12.8334 4.42392 12.8334 5.75C12.8334 9.08333 14.0834 10.75 14.9167 11.5833H0.750022C1.58336 10.75 2.83336 9.08333 2.83336 5.75Z"/><path d="M6.16669 14.0833C6.16669 14.5254 6.34228 14.9493 6.65484 15.2618C6.9674 15.5744 7.39133 15.75 7.83335 15.75C8.27538 15.75 8.6993 15.5744 9.01187 15.2618C9.32443 14.9493 9.50002 14.5254 9.50002 14.0833"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><path d="M13 13L16.5 16.5M9 3.5C12.04 3.5 14.5 5.96 14.5 9C14.5 12.04 12.04 14.5 9 14.5C5.96 14.5 3.5 12.04 3.5 9C3.5 5.96 5.96 3.5 9 3.5Z"/></symbol>
+    <symbol id="i-location" viewBox="0 0 20 20"><path d="M10 17C10 17 15 12.5 15 8.5C15 5.74 12.76 3.5 10 3.5C7.24 3.5 5 5.74 5 8.5C5 12.5 10 17 10 17ZM10 6.7C10.99 6.7 11.8 7.51 11.8 8.5C11.8 9.49 10.99 10.3 10 10.3C9.01 10.3 8.2 9.49 8.2 8.5C8.2 7.51 9.01 6.7 10 6.7Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 20 20"><path d="M5 7.5L10 12.5L15 7.5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3.5 5H16.5M6 10H14M8.5 15H11.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 20 20"><path d="M4 10H16M11 15L16 10L11 5"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 15.4455 15.5735"><path d="M1.53664 6.97015L14.5366 0.970151L9.53664 13.9702L8.03664 8.47015L1.53664 6.97015Z" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/" aria-label="Peac">
+        <img class="symbol" src="img/peac-symbol.svg" alt="" width="134" height="92">
+        <img class="wordmark" src="img/peac-wordmark.svg" alt="" width="86" height="30">
+      </a>
+      <nav class="top-nav" aria-label="Voor hosts">
+        <a class="link" href="https://hosts.peacdating.com/signup">Voor hosts</a>
+        <a class="btn btn-secondary btn-small" href="https://hosts.peacdating.com/signin">Inloggen</a>
+      </nav>
     </div>
+  </header>
 
-    <script>
-        // Enhanced font loading for Netlify
-        function showLogo() {
-            document.body.classList.add('fonts-loaded');
-            console.log('✅ Fonts loaded, showing logo');
-        }
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Ontmoet singles in het echt.</h1>
+        <p class="lead">Padel, wijnproeven of een weekendje weg: kies een activiteit en zie daarna wie jou ook terug wil zien.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/peac.dating/">
+            <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+            Volg ons op Instagram
+          </a>
+          <a class="text-link" href="https://hosts.peacdating.com/signup">
+            Organiseer een event
+            <svg class="i" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
 
-        // Method 1: Check if font is already loaded
-        if (document.fonts.check('550 56px InterTight')) {
-            showLogo();
-        } else {
-            // Method 2: Wait for font loading
-            document.fonts.ready.then(() => {
-                showLogo();
-            }).catch(() => {
-                console.log('⚠️ Font loading failed, showing fallback');
-                showLogo();
-            });
+        <div class="phone-stage" role="img" aria-label="Het Ontdek-scherm van de Peac-app, met padel, wijnproeven, een hardloopgroep en een weekend weg.">
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <div class="ui">
+                <div class="status">
+                  <span>9:41</span>
+                  <span class="island"></span>
+                  <span class="status-icons">
+                    <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#000"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg>
+                    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5l1.2-1.2A10.4 10.4 0 0 0 8 .5 10.4 10.4 0 0 0 .6 3.5l1.2 1.2A8.7 8.7 0 0 1 8 2.2Zm0 3.4c1.5 0 2.8.6 3.8 1.5L13 5.9A7 7 0 0 0 8 3.9a7 7 0 0 0-5 2l1.2 1.2c1-.9 2.3-1.5 3.8-1.5Zm0 3.4c.6 0 1.1.2 1.5.6L8 11.5 6.5 9.6c.4-.4.9-.6 1.5-.6Z" fill="#000"/></svg>
+                    <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.5" fill="#000"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#000" opacity=".45"/></svg>
+                  </span>
+                </div>
 
-            // Method 3: Fallback timer (reduced from 3s to 1s for better UX)
-            setTimeout(() => {
-                if (!document.body.classList.contains('fonts-loaded')) {
-                    console.log('⏰ Font loading timeout, showing logo anyway');
-                    showLogo();
-                }
-            }, 1000);
-        }
+                <div class="scroll">
+                  <div class="move">
+                    <div class="app-head">
+                      <span class="where">
+                        <svg class="i"><use href="#i-location"/></svg>
+                        Amsterdam
+                        <svg class="i small"><use href="#i-chevron-down"/></svg>
+                      </span>
+                      <span class="head-actions">
+                        <span class="head-btn"><svg class="i"><use href="#i-bell"/></svg><span class="bell-dot"></span></span>
+                        <span class="head-btn"><svg class="i"><use href="#i-search"/></svg></span>
+                      </span>
+                    </div>
+                    <div class="chips">
+                      <span class="chip"><svg class="i"><use href="#i-filter"/></svg>Filters</span>
+                      <span class="chip">Dit weekend</span>
+                      <span class="chip">Sport</span>
+                      <span class="chip">Eten &amp; drinken</span>
+                      <span class="chip">Cultuur</span>
+                    </div>
 
-        // Debug: Log font loading status
-        console.log('🔤 Available fonts:', [...document.fonts].map(f => f.family));
+                    <div class="feed">
+                      <div class="sec">Deze week in Amsterdam</div>
+                      <div class="card">
+                        <div class="cover"><img src="img/padel.svg" alt=""><span class="tag">PADEL</span></div>
+                        <div class="body">
+                          <span class="eyebrow" data-day="5" data-time="19:30">VRIJ 18 DEC · 19:30</span>
+                          <span class="title">Padel &amp; borrel voor singles</span>
+                          <span class="meta">Padelcentrum Oost  ·  Nog 4 plekken</span>
+                          <span class="people"><span class="avatars"><img src="img/avatar-1.svg" alt=""><img src="img/avatar-2.svg" alt=""><img src="img/avatar-3.svg" alt=""></span><span class="meta">12 aangemeld</span></span>
+                        </div>
+                      </div>
+                      <div class="card compact">
+                        <div class="thumb"><img src="img/supper.svg" alt=""></div>
+                        <div class="text">
+                          <span class="eyebrow" data-day="6" data-tag="WIJNPROEVEN">WIJNPROEVEN  ·  ZA 19 DEC</span>
+                          <span class="title">Wijnproeven in de Jordaan</span>
+                          <span class="meta">Jordaan  ·  Nog 6 plekken</span>
+                        </div>
+                      </div>
+                      <div class="card compact">
+                        <div class="thumb"><img src="img/run.svg" alt=""></div>
+                        <div class="text">
+                          <span class="eyebrow" data-day="0" data-tag="HARDLOPEN">HARDLOPEN  ·  ZO 20 DEC</span>
+                          <span class="title">Sunday social run</span>
+                          <span class="meta">Vondelpark  ·  Gratis</span>
+                        </div>
+                      </div>
 
-        // Add some interactive animations
-        document.addEventListener('mousemove', (e) => {
-            const elements = document.querySelectorAll('.bg-element');
-            elements.forEach((el, index) => {
-                const speed = (index + 1) * 0.01;
-                const x = e.clientX * speed;
-                const y = e.clientY * speed;
-                el.style.transform += ` translate(${x}px, ${y}px)`;
-            });
-        });
-    </script>
+                      <div class="sec">Samen op reis <small>Alle reizen</small></div>
+                      <div class="trips">
+                        <div class="card trip">
+                          <div class="cover"><img src="img/ardennen.svg" alt=""><span class="trip-tag"><svg><use href="#i-plane"/></svg>REIS</span></div>
+                          <div class="body">
+                            <span class="eyebrow" data-day="5" data-weeks="5" data-days="3">VRIJ 22 JAN  ·  3 DAGEN</span>
+                            <span class="title">Weekend Ardennen</span>
+                            <span class="meta">16 singles  ·  28–38 jaar</span>
+                            <span class="price">vanaf €249 <span>Nog 5 plekken</span></span>
+                          </div>
+                        </div>
+                        <div class="card trip">
+                          <div class="cover"><img src="img/lissabon.svg" alt=""><span class="trip-tag"><svg><use href="#i-plane"/></svg>REIS</span></div>
+                          <div class="body">
+                            <span class="eyebrow" data-day="4" data-weeks="8" data-days="4">DO 11 FEB  ·  4 DAGEN</span>
+                            <span class="title">Citytrip Lissabon</span>
+                            <span class="meta">12 singles  ·  30–40 jaar</span>
+                            <span class="price">vanaf €549 <span>Nog 3 plekken</span></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="sec">Gaan veel singles naartoe</div>
+                      <div class="card compact">
+                        <div class="thumb"><img src="img/supper.svg" alt=""></div>
+                        <div class="text">
+                          <span class="eyebrow" data-day="4" data-weeks="1" data-tag="KOKEN">KOKEN  ·  DO 24 DEC</span>
+                          <span class="title">Samen koken: Italiaans</span>
+                          <span class="meta">De Pijp  ·  Nog 2 plekken</span>
+                        </div>
+                      </div>
+                      <div class="card compact">
+                        <div class="thumb"><img src="img/padel.svg" alt=""></div>
+                        <div class="text">
+                          <span class="eyebrow" data-day="6" data-weeks="1" data-tag="PADEL">PADEL  ·  ZA 26 DEC</span>
+                          <span class="title">Padel voor beginners</span>
+                          <span class="meta">Sportpark West  ·  Nog 5 plekken</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="tabbar">
+                  <span class="tab on"><svg class="i"><use href="#i-compass"/></svg>Ontdek</span>
+                  <span class="tab"><svg class="i"><use href="#i-calendar"/></svg></span>
+                  <span class="tab"><svg class="i"><use href="#i-message"/></svg></span>
+                  <span class="tab"><svg class="i"><use href="#i-user"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Kinds of dates -->
+    <section class="kinds" aria-label="Soorten dates">
+      <div class="wrap">
+        <article class="kind">
+          <div class="kind-text">
+            <h2>Sportieve dates</h2>
+            <p>Padel, hardlopen of klimmen. Samen bewegen breekt het ijs vanzelf.</p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="card">
+              <div class="cover"><img src="img/run.svg" alt="" loading="lazy"><span class="tag">HARDLOPEN</span></div>
+              <div class="body">
+                <span class="eyebrow" data-day="0" data-time="10:00">ZO 20 DEC · 10:00</span>
+                <span class="title">Run &amp; brunch</span>
+                <span class="meta">Vondelpark  ·  Nog 8 plekken</span>
+                <span class="people"><span class="avatars"><img src="img/avatar-2.svg" alt="" loading="lazy"><img src="img/avatar-3.svg" alt="" loading="lazy"><img src="img/avatar-1.svg" alt="" loading="lazy"></span><span class="meta">9 aangemeld</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kind">
+          <div class="kind-text">
+            <h2>Gezellige dates</h2>
+            <p>Wijnproeven, samen koken of een pubquiz. Aan tafel praat je makkelijk.</p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="card">
+              <div class="cover"><img src="img/supper.svg" alt="" loading="lazy"><span class="tag">WIJNPROEVEN</span></div>
+              <div class="body">
+                <span class="eyebrow" data-day="5" data-time="20:00">VRIJ 18 DEC · 20:00</span>
+                <span class="title">Wijnproeven voor singles</span>
+                <span class="meta">Jordaan  ·  Nog 6 plekken</span>
+                <span class="people"><span class="avatars"><img src="img/avatar-3.svg" alt="" loading="lazy"><img src="img/avatar-1.svg" alt="" loading="lazy"><img src="img/avatar-2.svg" alt="" loading="lazy"></span><span class="meta">14 aangemeld</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="kind">
+          <div class="kind-text">
+            <h2>Samen op reis</h2>
+            <p>Een weekend of een week weg met andere singles.</p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="card trip">
+              <div class="cover"><img src="img/ski.svg" alt="" loading="lazy"><span class="trip-tag"><svg><use href="#i-plane"/></svg>REIS</span></div>
+              <div class="body">
+                <span class="eyebrow" data-day="6" data-weeks="7" data-days="7">ZA 6 FEB  ·  7 DAGEN</span>
+                <span class="title">Skiweek in Oostenrijk</span>
+                <span class="meta">20 singles  ·  27–37 jaar</span>
+                <span class="price">vanaf €695 <span>Nog 6 plekken</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. How it works -->
+    <section class="how">
+      <div class="wrap">
+        <h2>Hoe het werkt</h2>
+        <ol class="steps">
+          <li>
+            <img src="img/17-ontdek-events.svg" alt="" width="120" height="90" loading="lazy">
+            <div>
+              <h3>Kies een activiteit</h3>
+              <p>Kijk wat er bij jou in de buurt is en meld je aan.</p>
+            </div>
+          </li>
+          <li>
+            <img src="img/14-ticket.svg" alt="" width="120" height="90" loading="lazy">
+            <div>
+              <h3>Ontmoet elkaar in het echt</h3>
+              <p>Je doet iets leuks met een groep singles. Geen swipen vooraf.</p>
+            </div>
+          </li>
+          <li>
+            <img src="img/09-match.svg" alt="" width="120" height="90" loading="lazy">
+            <div>
+              <h3>Match alleen als het wederzijds is</h3>
+              <p>Na afloop kies je wie je terug wilt zien. Klikt het van twee kanten, dan kun je chatten.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Closing -->
+    <section class="closing">
+      <div class="wrap">
+        <div class="closing-panel">
+          <img class="symbol" src="img/peac-symbol.svg" alt="" width="134" height="92" loading="lazy">
+          <h2>Je volgende date begint hier.</h2>
+          <p>Peac komt binnenkort in de App Store en Google Play. Volg ons op Instagram, dan hoor je het als eerste.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.instagram.com/peac.dating/">
+              <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+              Volg @peac.dating
+            </a>
+            <a class="btn btn-secondary" href="https://hosts.peacdating.com/signup">Organiseer een event</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="/" aria-label="Peac">
+        <img class="symbol" src="img/peac-symbol.svg" alt="" width="134" height="92" loading="lazy">
+        <img class="wordmark" src="img/peac-wordmark.svg" alt="" width="86" height="30" loading="lazy">
+      </a>
+      <nav aria-label="Over Peac">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-service.html">Voorwaarden</a>
+        <a href="community-guidelines.html">Gemeenschapsregels</a>
+        <a href="mailto:hi@peacdating.com">hi@peacdating.com</a>
+        <a href="https://www.instagram.com/peac.dating/">Instagram</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Example events show dates in the coming weeks, written the way the app
+    // writes them ("VRIJ 18 DEC · 19:30", "WIJNPROEVEN  ·  ZA 19 DEC").
+    (function () {
+      var DAYS = ['zo', 'ma', 'di', 'wo', 'do', 'vrij', 'za'];
+      var MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+      var SEP = '  ·  ';
+      var today = new Date();
+      today.setHours(12, 0, 0, 0);
+      document.querySelectorAll('[data-day]').forEach(function (el) {
+        var d = new Date(today);
+        var ahead = (Number(el.dataset.day) - d.getDay() + 7) % 7 || 7;
+        d.setDate(d.getDate() + ahead + 7 * Number(el.dataset.weeks || 0));
+        var day = (DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]).toUpperCase();
+        var text = day;
+        if (el.dataset.time) text = day + ' · ' + el.dataset.time;
+        if (el.dataset.days) text = day + SEP + el.dataset.days + ' DAGEN';
+        if (el.dataset.tag) text = el.dataset.tag + SEP + day;
+        el.textContent = text;
+      });
+
+      // The feed in the phone scrolls slowly down and back up. It stands
+      // still with "reduce motion" on, and pauses when the phone is off screen.
+      var move = document.querySelector('.move');
+      var scroll = document.querySelector('.scroll');
+      if (!move || !scroll) return;
+      function measure() {
+        move.style.setProperty('--dist', -(move.scrollHeight - scroll.clientHeight) + 'px');
+      }
+      measure();
+      move.classList.add('moving');
+      window.addEventListener('resize', measure);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          move.classList.toggle('paused', !entries[0].isIntersecting);
+        }).observe(scroll);
+      }
+    })();
+  </script>
 </body>
 </html>
