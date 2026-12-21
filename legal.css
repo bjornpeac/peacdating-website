@@ -1,0 +1,161 @@
+/* Shared look for the information pages (privacy, terms, guidelines, support,
+   account deletion), in the colours of the new Peac app. */
+
+@font-face {
+  font-family: 'InterTight';
+  src: url('fonts/Inter_Tight/InterTight-VariableFont_wght.ttf?v=2') format('truetype-variations'),
+       url('fonts/Inter_Tight/InterTight-Medium.ttf?v=2') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #3b1631;
+  --muted: #7d6a75;
+  --accent: #9b3fc0;
+  --soft: #f6eef2;
+  --border: #ebdde3;
+  --mark: #fff1a8;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #170a14;
+    --fg: #f6eef2;
+    --muted: #b9a4b0;
+    --accent: #cf93ec;
+    --soft: #2a1827;
+    --border: #3a2335;
+    --mark: #6b5a12;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'InterTight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 28px;
+  padding-bottom: 72px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 15px;
+}
+
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+.top nav a[aria-current="page"] { color: var(--fg); font-weight: 600; }
+
+h1 {
+  font-size: clamp(32px, 7vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin: 44px 0 12px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 26px 0 6px;
+}
+
+p, ul, ol { margin: 0 0 16px; }
+ul, ol { padding-left: 22px; }
+li { margin: 6px 0; }
+li::marker { color: var(--muted); }
+
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.updated { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+.intro { font-size: 19px; line-height: 1.6; }
+
+.box {
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin: 24px 0;
+}
+.box p:last-child, .box ul:last-child { margin-bottom: 0; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--border); }
+th { font-weight: 600; }
+
+/* Still to fill in before publishing. */
+mark.todo { background: var(--mark); color: var(--fg); padding: 0 4px; border-radius: 4px; }
+
+details {
+  border-bottom: 1px solid var(--border);
+  padding: 4px 0;
+}
+details:first-of-type { border-top: 1px solid var(--border); }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 12px 0;
+  list-style-position: outside;
+}
+details p { margin: 0 0 14px; }
+
+.steps { padding-left: 24px; }
+.steps li { padding-left: 4px; margin: 10px 0; }
+
+.bottom {
+  margin-top: 56px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 15px;
+}
+.bottom nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.bottom a { color: var(--muted); }
