@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["V956P7BP9H.com.peacdating.app"],
+        "components": [{ "/": "/e/?*", "comment": "Een event of reis" }]
+      }
+    ]
+  }
+}
