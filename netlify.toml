@@ -17,3 +17,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
     Access-Control-Allow-Origin = "*"
+
+# Eventlinks (peacdating.com/e/tafel-voor-zes-x7K2abQ): met de Peac-app opent je telefoon ze
+# meteen in de app (zie .well-known). Zonder app gaan ze naar de pagina van het event.
+[[redirects]]
+  from = "/e/*"
+  to = "https://hosts.peacdating.com/e/:splat"
+  status = 302
+  force = true
+
+# iPhones lezen dit bestand, zonder extensie, om te weten welke links de app opent.
+[[headers]]
+  for = "/.well-known/apple-app-site-association"
+  [headers.values]
+    Content-Type = "application/json"

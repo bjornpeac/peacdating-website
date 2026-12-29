@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.peacdating.app",
+      "sha256_cert_fingerprints": [
+        "7B:24:C9:DE:0F:23:C0:60:E8:9E:D1:F1:50:8D:11:D8:D7:2B:72:99:06:19:00:D0:60:C7:C6:52:E2:D7:37:93"
+      ]
+    }
+  }
+]
